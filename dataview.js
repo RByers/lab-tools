@@ -734,6 +734,34 @@ class App {
     try { history.replaceState(history.state, "", url); } catch {}
   }
 
+  /* ---- where Back lands ----
+     Every tab scrolls in the one #tableWrap (a computed tab in its own pane),
+     and nothing about the browser's own scroll restoration reaches an inner
+     scroller. So each history entry carries its scroll position in
+     history.state: saved when a link is followed out of it and whenever
+     scrolling settles, and put back when Back or Forward lands on it. A
+     position is only ever taken from and given to the tab it was read off —
+     the tab buttons change the tab without making an entry. */
+  scroller(view = this.state.view) {
+    const t = this.tabs.find(t => t.id === view);
+    return t?.render ? $("#pane-" + t.id) : $("#tableWrap");
+  }
+
+  saveScroll() {
+    const el = this.scroller();
+    if (!el || el.classList.contains("hidden")) return;   // the landing card
+    const scroll = { view: this.state.view, top: el.scrollTop, left: el.scrollLeft };
+    try { history.replaceState({ ...history.state, scroll }, ""); } catch {}
+  }
+
+  // An entry with nothing saved is a link just followed, and starts at the top.
+  restoreScroll() {
+    const el = this.scroller(), at = history.state?.scroll;
+    const here = at?.view === this.state.view;
+    el.scrollTop = here ? at.top : 0;
+    el.scrollLeft = here ? at.left : 0;
+  }
+
   // A column the user filtered by hand is no longer what the link asked for.
   unspec(v, k) {
     if (k === undefined) this.state.spec[v] = {};
@@ -1097,6 +1125,7 @@ class App {
     $("#landing").classList.add("hidden");
     this.notice(notice || "");
     this.render();
+    if (!this.shownOnce) { this.shownOnce = true; this.restoreScroll(); }
   }
 
   showLanding() {
@@ -1647,7 +1676,17 @@ class App {
         else this.state.spec[v] = {};
       }
       this.render();
+      this.restoreScroll();
     });
+    // Capture, so it runs before a link's own handler stops the click, and
+    // before the browser moves on to the new entry.
+    document.addEventListener("click", e => {
+      if (e.target.closest?.('a[href^="#"]')) this.saveScroll();
+    }, true);
+    // scrollend doesn't bubble from an element; capture still sees it. It is
+    // what keeps an entry's position current for Back and Forward, which give
+    // no warning before they leave it, and for a reload.
+    document.addEventListener("scrollend", () => this.saveScroll(), true);
     $("#reloadBtn").addEventListener("click", () => this.reload());
     $("#live").addEventListener("animationend", e => { e.target.hidden = true; });
     // Now that there's more than one source, this returns to the card and lets

@@ -1,17 +1,17 @@
-<!-- The site's favicon (the inline notebook-and-flask in index.html), scaled
-     to fit the circle argusRemote crops project icons to. -->
+<!-- lab-tools' project icon: the favicon's notebook and flask (index.html), redrawn flat in
+     white on the favicon's green, in the style of the other argus project icons. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
-  <rect width="192" height="192" fill="#d7f0df"/>
-  <g transform="translate(96 96) scale(4.6) translate(-16 -16.7)">
-    <g fill="none" stroke="#262b31" stroke-width="2" stroke-linejoin="round">
-      <rect x="4" y="3" width="19" height="26" rx="2.5" fill="#fbf9f2"/>
-      <path d="M9.5 3v26"/>
-    </g>
-    <g stroke="#a8b0b9" stroke-width="1.7" stroke-linecap="round">
-      <path d="M13 9.5h6"/>
-      <path d="M13 13.5h6"/>
-    </g>
-    <path d="M19.5 16.5v5L15.6 27.8A1.7 1.7 0 0 0 17 30.4h8.6a1.7 1.7 0 0 0 1.4-2.6L23.1 21.5v-5z" fill="#34c26b" stroke="#262b31" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M18 16.5h6.6" stroke="#262b31" stroke-width="2" stroke-linecap="round"/>
+  <rect width="192" height="192" fill="#1f9d55"/>
+  <g transform="translate(-4 0)">
+  <rect x="50" y="44" width="64" height="94" rx="8" fill="#ffffff"/>
+  <g stroke="#1f9d55" stroke-linecap="round">
+    <path d="M67 44v94" stroke-width="5"/>
+    <path d="M78 64h24M78 78h24" stroke-width="6" opacity="0.45"/>
+  </g>
+  <g stroke="#1f9d55" stroke-width="7" stroke-linejoin="round" paint-order="stroke">
+    <path d="M110 86V104L92 134Q87 146 99 146H139Q151 146 146 134L128 104V86Z" fill="#ffffff"/>
+    <rect x="103" y="80" width="32" height="9" rx="4.5" fill="#ffffff"/>
+  </g>
+  <path d="M98 124H140L144 132Q147 140 139 140H99Q91 140 94 132Z" fill="#1f9d55" opacity="0.4"/>
   </g>
 </svg>
